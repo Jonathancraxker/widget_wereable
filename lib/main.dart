@@ -38,15 +38,12 @@ class _WatchAppCoreState extends State<WatchAppCore> {
   bool _isAutenticado = false;
   String _token = "";
   bool _loadingNoticias = false;
-  List<dynamic> _listaNoticias = []; // Lista para almacenar el arreglo de noticias
+  List<dynamic> _listaNoticias = [];
 
-  // --- Lógica de peticiones HTTP al Backend ---
   Future<void> _cargarNoticias() async {
     setState(() => _loadingNoticias = true);
     try {
-      // Nota: Si usando 192.168.1.100 el emulador te da problemas de conexión,
-      // puedes probar cambiando la IP a: http://10.0.2.2:4000/api/noticias
-      final url = Uri.parse('http://192.168.1.100:4000/api/noticias');
+      final url = Uri.parse('https://api-doriga.onrender.com/api/noticias');
       final response = await http.get(
         url,
         headers: {
@@ -58,7 +55,7 @@ class _WatchAppCoreState extends State<WatchAppCore> {
       if (response.statusCode == 200) {
         final List<dynamic> noticias = jsonDecode(response.body);
         setState(() {
-          _listaNoticias = noticias; // Guardamos todo el arreglo dinámico
+          _listaNoticias = noticias;
         });
       }
     } catch (e) {
@@ -83,7 +80,7 @@ class _WatchAppCoreState extends State<WatchAppCore> {
           ? (_loadingNoticias 
               ? const CircularProgressIndicator(strokeWidth: 2)
               : NewsScreen(
-                  noticias: _listaNoticias, // Pasamos la lista completa al NewsScreen
+                  noticias: _listaNoticias,
                   onLogout: () {
                     setState(() {
                       _isAutenticado = false;
@@ -98,7 +95,7 @@ class _WatchAppCoreState extends State<WatchAppCore> {
                   _token = token;
                   _isAutenticado = true;
                 });
-                _cargarNoticias(); // Cargamos todas las noticias de la BD tras iniciar sesión
+                _cargarNoticias();
               },
             ),
     );

@@ -81,9 +81,9 @@ class NewsScreen extends StatelessWidget {
           final String titulo = noticia['titulo'] ?? 'Sin título';
           final String categoria = noticia['categoria'] ?? 'General';
           final String contenido = noticia['contenido'] ?? 'Sin contenido';
+          final String imagenUrl = noticia['imagen'] ?? 'Sin imagen';
           
           return Container(
-            // ✨ Corregido el detalle del margen para evitar errores de compilación
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -94,6 +94,44 @@ class NewsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // --- MOSTRAR IMAGEN SI EXISTE ---
+                if (imagenUrl != 'Sin imagen' && imagenUrl.trim().isNotEmpty) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.network(
+                      imagenUrl,
+                      height: 70, // Altura adecuada para la pantalla circular del reloj
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      // Manejo de error si la URL falla o no carga la imagen
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          height: 35,
+                          color: Colors.white10,
+                          alignment: Alignment.center,
+                          child: const Icon(Icons.broken_image, size: 16, color: Colors.white38),
+                        );
+                      },
+                      // Placeholder o indicador mientras carga la imagen
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return Container(
+                          height: 70,
+                          color: Colors.white10,
+                          child: const Center(
+                            child: SizedBox(
+                              width: 12,
+                              height: 12,
+                              child: CircularProgressIndicator(strokeWidth: 1.5, color: Colors.blueAccent),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                ],
+
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(

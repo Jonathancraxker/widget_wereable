@@ -25,7 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      final url = Uri.parse('http://192.168.1.100:4000/api/usuarios/login');
+      final url = Uri.parse('https://api-doriga.onrender.com/api/usuarios/login');
       
       final response = await http.post(
         url,
@@ -80,7 +80,6 @@ class _LoginScreenState extends State<LoginScreen> {
         const SizedBox(height: 4),
 
         if (!_solicitandoPin) ...[
-          // Fase 1: Input de Correo Electrónico
           SizedBox(
             height: 30,
             width: 140,
@@ -111,17 +110,15 @@ class _LoginScreenState extends State<LoginScreen> {
             child: const Text("Sig.", style: TextStyle(fontSize: 10, color: Colors.white)),
           ),
         ] else ...[
-          // Fase 2: Teclado numérico circular para el PIN con Botón de Regreso
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Botón de regreso colocado a la izquierda de los círculos del PIN
               GestureDetector(
                 onTap: () {
                   setState(() {
-                    _solicitandoPin = false; // Regresa al input de correo
-                    _pinIngresado = "";      // Limpia el PIN
-                    _mensajeError = "";      // Quita el texto de "Datos incorrectos"
+                    _solicitandoPin = false;
+                    _pinIngresado = "";
+                    _mensajeError = "";
                   });
                 },
                 child: const Padding(
@@ -133,8 +130,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              
-              // Círculos que muestran la longitud del PIN actual
               ...List.generate(4, (index) => Container(
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 width: 7,
@@ -144,8 +139,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   color: index < _pinIngresado.length ? Colors.redAccent : Colors.white24,
                 ),
               )),
-              
-              // Separador invisible al final para compensar el tamaño del botón y mantener los puntos centrados
               const SizedBox(width: 21),
             ],
           ),
